@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101827" />
+  <meta name="description" content="A clean, responsive weather dashboard powered by the free Open-Meteo API." />
+  <title>Weatherly — Weather Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Weatherly home"><span class="brand-mark">☀</span><span>weatherly</span></a>
+      <span class="api-note"><span class="live-dot"></span> LIVE WEATHER · OPEN-METEO</span>
+    </header>
+    <section class="intro" id="top">
+      <p class="eyebrow">YOUR WEATHER, AT A GLANCE</p>
+      <h1>Forecasts made <span>clear.</span></h1>
+      <p class="subtitle">A little sunshine, a little planning. Search any city to see what’s happening outside.</p>
+    </section>
+    <section class="search-section" aria-label="Search for a city">
+      <form id="search-form" class="search-form">
+        <label class="sr-only" for="city-input">City name</label>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="city-input" type="search" placeholder="Search a city… (e.g. Lucknow)" autocomplete="off" required />
+        <button id="search-button" type="submit"><span>Search</span><span aria-hidden="true">→</span></button>
+      </form>
+      <div class="recent-row" id="recent-section" hidden>
+        <span class="recent-label">RECENT</span>
+        <div id="recent-list" class="recent-list" aria-label="Recently searched cities"></div>
+      </div>
+    </section>
+    <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+    <section id="weather-content" class="weather-content" hidden aria-live="polite">
+      <div class="section-heading">
+        <div><p class="eyebrow">RIGHT NOW</p><h2 id="location-name">—</h2><p id="local-date" class="muted">—</p></div>
+        <span class="updated-pill"><span class="live-dot"></span> Current conditions</span>
+      </div>
+      <article class="current-card">
+        <div class="current-main">
+          <div class="weather-symbol" id="current-icon" aria-hidden="true">☀️</div>
+          <div><p class="condition" id="current-condition">—</p><div class="temperature"><span id="current-temp">—</span><span class="degree">°C</span></div><p class="feels-line" id="current-range">Live conditions</p></div>
+        </div>
+        <div class="current-stats">
+          <div class="stat"><span class="stat-icon">🌬</span><div><span class="stat-label">WIND SPEED</span><strong id="current-wind">—</strong><small>km/h</small></div></div>
+          <div class="stat"><span class="stat-icon">💧</span><div><span class="stat-label">HUMIDITY</span><strong id="current-humidity">—</strong><small>%</small></div></div>
+          <div class="stat"><span class="stat-icon">☁️</span><div><span class="stat-label">CLOUD COVER</span><strong id="current-cloud">—</strong><small>%</small></div></div>
+        </div>
+      </article>
+      <div class="forecast-heading"><div><p class="eyebrow">PLAN AHEAD</p><h2>5-day forecast</h2></div><span class="muted">Daily outlook · °C</span></div>
+      <div id="forecast-grid" class="forecast-grid"></div>
+      <p class="attribution">Weather data provided by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>.</p>
+    </section>
+    <footer class="footer"><span>Made for curious weather watchers.</span><span>Free forecast API · No API key needed</span></footer>
+  </main>
+</body>
+</html>
