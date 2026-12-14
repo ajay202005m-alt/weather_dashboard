@@ -2,6 +2,8 @@
 
 A responsive weather dashboard built with HTML, CSS, and vanilla JavaScript. It fetches live weather and a five-day forecast using the free Open-Meteo Geocoding and Forecast APIs. No API key, backend, or build tools are required.
 
+github-page:https://ajay202005m-alt.github.io/weather_dashboard/
+
 ## Features
 
 - Search for a city using Open-Meteo Geocoding.
@@ -27,14 +29,6 @@ No installation is needed.
 
 The browser needs an internet connection to contact Open-Meteo.
 
-## Deploy with GitHub Pages
-
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, select **Deploy from a branch**.
-3. Choose branch **main** and folder **/(root)**, then click **Save**.
-4. After deployment, the website will be available at:
-
-   https://ajay202005m-alt.github.io/weather_dashboard/
 
 ## APIs used
 
@@ -52,15 +46,3 @@ weather_dashboard/
 ├── app.js
 └── README.md
 ```
-
-## Validation checklist
-
-- [ ] A misspelled city displays a friendly city-not-found message.
-- [ ] An internet connection failure displays a helpful error.
-- [ ] Temperature is labelled in °C and wind speed in km/h.
-- [ ] Recent searches remain available after a page refresh.
-- [ ] Forecast cards reflow on narrow/mobile screens.
-
-## License
-
-MIT — feel free to use and modify this project.
